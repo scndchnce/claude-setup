@@ -26,7 +26,7 @@ rm -rf "$TMP3"
 
 # Steve's own skills kept in this repo (skills/<name>/SKILL.md).
 if ls "$DIR"/skills/*/SKILL.md >/dev/null 2>&1; then
-  for d in "$DIR"/skills/*/; do n="$(basename "$d")"; rm -rf "$SK/$n"; cp -R "$d" "$SK/$n"; done
+  for d in "$DIR"/skills/*/; do n="$(basename "$d")"; mkdir -p "$SK/$n"; cp -R "$d". "$SK/$n/"; done  # copy over, keep node_modules
   echo "claude-setup: installed $(ls -d "$DIR"/skills/*/ | wc -l | tr -d ' ') own skills"
 fi
 
