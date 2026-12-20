@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>[BUSINESS NAME] | [WHAT THEY DO] in [TOWN]</title>
+  <meta name="description" content="[ONE SENTENCE: what they offer, who for, where.]" />
+  <meta name="theme-color" content="#14110f" />
+  <link rel="icon" href="data:," /> <!-- replace with the business's logo mark -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAV: stays visible and still while the hero moves. -->
+  <header class="nav">
+    <a class="brand" href="#top">[BUSINESS NAME]</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#offer">[MENU / SERVICES]</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-small" href="#book">[PRIMARY ACTION]</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO: the walk-in. Scroll scrubs media/hero frames. Text is readable instantly. -->
+    <section class="hero" aria-label="[BUSINESS NAME]">
+      <div class="hero-pin">
+        <!-- data-focus-x: 0 = keep left edge, 0.5 = centre, 1 = right edge (matters when a landscape clip shows on a phone). -->
+        <canvas class="hero-canvas" data-manifest="media/hero/manifest.json" data-focus-x="0.5" data-focus-y="0.5" aria-hidden="true"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">[WHAT THEY ARE] · [NEIGHBOURHOOD / TOWN]</p>
+          <h1>[OUTCOME HEADLINE IN THE CUSTOMER'S WORDS]</h1>
+          <p class="lede">[WHO IT'S FOR + WHERE, ONE LINE]</p>
+          <div class="hero-actions">
+            <a class="btn" href="#book">[PRIMARY ACTION]</a>
+            <a class="link" href="#visit">[HOURS TODAY / ADDRESS]</a>
+          </div>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">Scroll to step inside</p>
+      </div>
+    </section>
+
+    <!-- STATEMENT: fills in word by word as you scroll. Their words, one sentence. -->
+    <section class="statement" aria-label="About">
+      <p class="fill-text" data-fill>[ONE SENTENCE OF WHAT THEY'RE KNOWN FOR, IN THEIR OWN WORDS.]</p>
+    </section>
+
+    <!-- OFFER: the real menu or services. Delete cards you don't have; never invent prices. -->
+    <section class="offer" id="offer">
+      <h2>[MENU / SERVICES]</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="media/photos/offer-1.webp" alt="[DISH / SERVICE 1]" loading="lazy" width="800" height="600" />
+          <div class="card-body"><h3>[ITEM 1]</h3><p>[ONE LINE]</p><p class="price">[PRICE]</p></div>
+        </article>
+        <article class="card">
+          <img src="media/photos/offer-2.webp" alt="[DISH / SERVICE 2]" loading="lazy" width="800" height="600" />
+          <div class="card-body"><h3>[ITEM 2]</h3><p>[ONE LINE]</p><p class="price">[PRICE]</p></div>
+        </article>
+        <article class="card">
+          <img src="media/photos/offer-3.webp" alt="[DISH / SERVICE 3]" loading="lazy" width="800" height="600" />
+          <div class="card-body"><h3>[ITEM 3]</h3><p>[ONE LINE]</p><p class="price">[PRICE]</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY: real photos only. AI images never go here. -->
+    <section class="gallery" id="gallery" aria-label="Gallery">
+      <h2>[GALLERY HEADING, e.g. "Inside"]</h2>
+      <div class="stack">
+        <img src="media/photos/gallery-1.webp" alt="[DESCRIBE PHOTO]" loading="lazy" width="1200" height="900" />
+        <img src="media/photos/gallery-2.webp" alt="[DESCRIBE PHOTO]" loading="lazy" width="1200" height="900" />
+        <img src="media/photos/gallery-3.webp" alt="[DESCRIBE PHOTO]" loading="lazy" width="1200" height="900" />
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit">
+      <div>
+        <h2>Visit</h2>
+        <p class="address">[ADDRESS]</p>
+        <p><a class="link" href="[MAP LINK]">Get directions</a></p>
+      </div>
+      <dl class="hours">
+        <dt>Hours</dt><dd>[HOURS]</dd>
+        <dt>Phone</dt><dd><a class="link" href="tel:[PHONE]">[PHONE]</a></dd>
+      </dl>
+    </section>
+
+    <!-- BOOK: front end only. Sends nothing until Steve approves a destination. -->
+    <section class="book" id="book">
+      <h2>[PRIMARY ACTION]</h2>
+      <p>[ONE LINE: what happens after they send it.]</p>
+      <form class="form" data-sends="none" novalidate>
+        <label>Name <input name="name" autocomplete="name" required /></label>
+        <label>Phone or email <input name="contact" autocomplete="email" required /></label>
+        <label>[QUESTION THAT MATTERS, e.g. party size / service] <input name="detail" /></label>
+        <button class="btn" type="submit">[PRIMARY ACTION]</button>
+        <p class="form-note" role="status" hidden>Preview only: this form isn't connected yet.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>[BUSINESS NAME] · [ADDRESS] · <a class="link" href="tel:[PHONE]">[PHONE]</a></p>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>
