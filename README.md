@@ -8,6 +8,7 @@ Every new cloud session installs them via the environment's setup script (`insta
 | Name | What it does | Source |
 |---|---|---|
 | `/ship <feature>` | Runs a feature through 4 agents: planner (Opus) → coder (Sonnet) → tester (Sonnet) → read-only reviewer (Opus). They hand off through `.pipeline/specs.md`, `changes.md`, `test-results.md`, `verdict.md`. Never merges or pushes. | YouTube Short "How to Build a Dev Team with 4 AI Agents in Claude" |
+| `claude-md/specialist-agents.md` | Rule merged into `~/.claude/CLAUDE.md`: use the agency-agents specialists for big standalone jobs that fit, keep quick back-and-forth with the main assistant. `install.sh` updates its own marked block and leaves the rest of the file alone. | Steve's choice, Dec 20 2026 |
 
 ## Install by hand
 
