@@ -80,6 +80,11 @@ if ! command -v agent-reach >/dev/null 2>&1; then
     echo "claude-setup: installed Agent Reach v1.6.3 (no-login mode)"
   else echo "claude-setup: could not install Agent Reach"; fi
 fi
+# TradingAgents (TauricResearch/TradingAgents, Apache-2.0): stock research app, never places trades. Pinned to 1.0.3 (reviewed).
+# Sign-ins (ChatGPT plan, Tauric key) are Steve's to do, on his Mac. Rules: claude-md/tradingagents.md
+if command -v npm >/dev/null 2>&1 && ! command -v tradingagents >/dev/null 2>&1; then
+  npm i -g @tauric/tradingagents@1.0.3 >/dev/null 2>&1 && echo "claude-setup: installed TradingAgents 1.0.3" || echo "claude-setup: could not install TradingAgents"
+fi
 rm -rf "$TMP3"
 
 # Steve's own skills kept in this repo (skills/<name>/SKILL.md).
