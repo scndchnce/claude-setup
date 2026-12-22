@@ -55,6 +55,11 @@ get_pinned vercel-labs/agent-browser 4afc37cda839e2b6c6811c8967cfea98e8193492 sk
 for s in hyperframes hyperframes-cli hyperframes-registry media-use; do
   get_pinned heygen-com/hyperframes 8739e07f82412314ba4fc0292300d9dd8cc8bea6 "skills/$s" "$s"
 done
+# Transitions.dev (Jakubantalik/transitions.dev): 54 plain-CSS UI transitions as skills. Free for commercial use; no repackaging,
+# so it is fetched from the author, never copied into this repo. Pinned. Rules: claude-md/transitions-dev.md
+for s in transitions-dev transitions-ds transitions-polish transitions-ui-generation; do
+  get_pinned Jakubantalik/transitions.dev c9e195088f3d7018d29f859e0e6d1d7d8634355a "skills/$s" "$s"
+done
 # agent-browser needs its CLI. Use a browser that is already on the machine instead of downloading one.
 if command -v npm >/dev/null 2>&1 && ! command -v agent-browser >/dev/null 2>&1; then
   npm i -g agent-browser >/dev/null 2>&1 && echo "claude-setup: installed agent-browser CLI" || echo "claude-setup: could not install agent-browser CLI"
