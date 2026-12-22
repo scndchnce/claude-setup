@@ -37,6 +37,35 @@ if [ "$need" = 1 ]; then
     for p in $SEO_LIST; do [ -f "$SK/${p##*/}/SKILL.md" ] || { cp -R "$TMP3/seo-skills/$p" "$SK/${p##*/}" && echo "claude-setup: installed skill ${p##*/} from Illyism/seo-skills"; }; done
   else echo "claude-setup: could not fetch Illyism/seo-skills"; fi
 fi
+# get_pinned <owner/repo> <commit> <path in repo> <skill name>: like get_skill, but only the reviewed commit.
+get_pinned() {
+  [ -f "$SK/$4/SKILL.md" ] && return 0
+  d="$TMP3/pin_${1%%/*}_${1##*/}"
+  if [ ! -d "$d" ]; then
+    { git init -q "$d" && git -C "$d" fetch -q --depth 1 "https://github.com/$1" "$2" && git -C "$d" checkout -q FETCH_HEAD; } 2>/dev/null || { echo "claude-setup: could not fetch $1"; rm -rf "$d"; return 0; }
+  fi
+  [ -d "$d/$3" ] && cp -R "$d/$3" "$SK/$4" && echo "claude-setup: installed skill $4 from $1"
+}
+# Top 5 skills of 2026 (YouTube Short, Dec 22 2026), reviewed and pinned. House rules: claude-md/top-skills.md
+get_pinned anthropics/skills c82f95bc9d46711013adb11f692bcd915f559ce0 skills/frontend-design frontend-design
+get_pinned mattpocock/skills 6634aff3416b6cd9cc6ac825ab68349096ff35eb skills/productivity/grill-me grill-me
+get_pinned mattpocock/skills 6634aff3416b6cd9cc6ac825ab68349096ff35eb skills/productivity/grilling grilling
+get_pinned vercel-labs/skills 248fea646fa7fdc2ebee05b7c083550047bc884b skills/find-skills find-skills
+get_pinned vercel-labs/agent-browser 4afc37cda839e2b6c6811c8967cfea98e8193492 skills/agent-browser agent-browser
+for s in hyperframes hyperframes-cli hyperframes-registry media-use; do
+  get_pinned heygen-com/hyperframes 8739e07f82412314ba4fc0292300d9dd8cc8bea6 "skills/$s" "$s"
+done
+# agent-browser needs its CLI. Use a browser that is already on the machine instead of downloading one.
+if command -v npm >/dev/null 2>&1 && ! command -v agent-browser >/dev/null 2>&1; then
+  npm i -g agent-browser >/dev/null 2>&1 && echo "claude-setup: installed agent-browser CLI" || echo "claude-setup: could not install agent-browser CLI"
+fi
+if command -v agent-browser >/dev/null 2>&1 && [ ! -f "$HOME/.agent-browser/config.json" ]; then
+  AB=""
+  [ -d /opt/pw-browsers ] && AB="$(find /opt/pw-browsers -maxdepth 5 -type f -path '*chrome-linux64/chrome' 2>/dev/null | head -1)"
+  [ -z "$AB" ] && [ -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ] && AB="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  if [ -n "$AB" ]; then mkdir -p "$HOME/.agent-browser" && printf '{ "executablePath": "%s" }\n' "$AB" > "$HOME/.agent-browser/config.json" && echo "claude-setup: agent-browser uses $AB"
+  else echo "claude-setup: agent-browser has no browser yet; run: agent-browser install"; fi
+fi
 rm -rf "$TMP3"
 
 # Steve's own skills kept in this repo (skills/<name>/SKILL.md).
