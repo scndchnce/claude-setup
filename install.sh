@@ -66,6 +66,20 @@ if command -v agent-browser >/dev/null 2>&1 && [ ! -f "$HOME/.agent-browser/conf
   if [ -n "$AB" ]; then mkdir -p "$HOME/.agent-browser" && printf '{ "executablePath": "%s" }\n' "$AB" > "$HOME/.agent-browser/config.json" && echo "claude-setup: agent-browser uses $AB"
   else echo "claude-setup: agent-browser has no browser yet; run: agent-browser install"; fi
 fi
+# Agent Reach (Panniantong/Agent-Reach, MIT), NO-LOGIN MODE ONLY (Steve's choice, Dec 22 2026). Pinned to v1.6.3 (reviewed).
+# Public channels only: web, YouTube, GitHub, plus Reddit/X/LinkedIn public pages. Never added: login channels or the stealth browser.
+# House rules: claude-md/agent-reach.md
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v agent-reach >/dev/null 2>&1; then
+  if ! command -v uv >/dev/null 2>&1; then
+    { pip install -q uv 2>/dev/null || pip3 install -q --user uv 2>/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh >/dev/null 2>&1; } || true
+  fi
+  if command -v uv >/dev/null 2>&1 && uv tool install -q https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.3/agent-reach.zip >/dev/null 2>&1; then
+    AGENT_REACH_NO_CLOUD_HINT=1 agent-reach setup >/dev/null 2>&1
+    agent-reach remove bilibili >/dev/null 2>&1; agent-reach remove v2ex >/dev/null 2>&1
+    echo "claude-setup: installed Agent Reach v1.6.3 (no-login mode)"
+  else echo "claude-setup: could not install Agent Reach"; fi
+fi
 rm -rf "$TMP3"
 
 # Steve's own skills kept in this repo (skills/<name>/SKILL.md).
