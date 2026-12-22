@@ -85,6 +85,25 @@ fi
 if command -v npm >/dev/null 2>&1 && ! command -v tradingagents >/dev/null 2>&1; then
   npm i -g @tauric/tradingagents@1.0.3 >/dev/null 2>&1 && echo "claude-setup: installed TradingAgents 1.0.3" || echo "claude-setup: could not install TradingAgents"
 fi
+# ReelFactory (saitec/reelfactory, MIT): one line -> animated 9:16 reel rendered from code. Pinned to the reviewed commit.
+# Drafts only, never posts. Rules: claude-md/reelfactory.md
+RF_PIN=0e6f9b0c6679f1af207eaf544f083cd0415c1f8d
+RF="$HOME/Sites/reelfactory"
+if command -v npm >/dev/null 2>&1 && [ "$(git -C "$RF" rev-parse HEAD 2>/dev/null)" != "$RF_PIN" ]; then
+  mkdir -p "$HOME/Sites"
+  if [ ! -d "$RF/.git" ]; then git init -q "$RF" && git -C "$RF" remote add origin https://github.com/saitec/reelfactory; fi
+  if git -C "$RF" fetch -q --depth 1 origin "$RF_PIN" && git -C "$RF" checkout -q FETCH_HEAD && (cd "$RF" && npm install --no-audit --no-fund >/dev/null 2>&1); then
+    echo "claude-setup: installed ReelFactory at ${RF_PIN:0:7}"
+  else echo "claude-setup: could not install ReelFactory"; fi
+fi
+if [ -d "$RF/skills" ]; then
+  for s in reel-factory scene-author style-recipe factory-loop footage-cut edit-evals; do
+    [ -d "$RF/skills/$s" ] && rm -rf "$SK/$s" && cp -R "$RF/skills/$s" "$SK/$s"
+  done
+  if command -v claude >/dev/null 2>&1 && ! claude mcp get reelfactory >/dev/null 2>&1; then
+    claude mcp add -s user reelfactory -e REELFACTORY_SKIP_UPDATE=1 -- node "$RF/mcp/server.mjs" >/dev/null 2>&1 && echo "claude-setup: added ReelFactory MCP server"
+  fi
+fi
 rm -rf "$TMP3"
 
 # Steve's own skills kept in this repo (skills/<name>/SKILL.md).
