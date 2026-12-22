@@ -22,6 +22,10 @@ get_skill Motionsites-AI/claude-skill plugins/motionsites-web-builder/skills/mot
 for s in ig-audit ig-caption ig-carousel ig-comment ig-dm ig-human ig-plan ig-profile ig-reel ig-reply ig-repurpose ig-story ig-viral; do
   get_skill Jakeschincariol/instagram-agent-skill "skills/$s" "$s"
 done
+# Bomx/seo-keyword-research (MIT): the whole repo is the skill; our SKILL.md wrapper is added below.
+if [ ! -f "$SK/seo-keyword-research/PROMPT.md" ]; then
+  git clone -q --depth 1 https://github.com/Bomx/seo-keyword-research "$TMP3/seo-kw" 2>/dev/null && rm -rf "$TMP3/seo-kw/.git" && mkdir -p "$SK/seo-keyword-research" && cp -R "$TMP3/seo-kw/." "$SK/seo-keyword-research/" && echo "claude-setup: installed skill seo-keyword-research from Bomx/seo-keyword-research" || echo "claude-setup: could not fetch Bomx/seo-keyword-research"
+fi
 rm -rf "$TMP3"
 
 # Steve's own skills kept in this repo (skills/<name>/SKILL.md).

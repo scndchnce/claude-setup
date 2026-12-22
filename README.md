@@ -13,6 +13,7 @@ Every new cloud session installs them via the environment's setup script (`insta
 | `claude-md/install-everywhere.md` | Rule: anything installed or set up must go to cloud threads (this repo or the cloud setup script), the MacBook and Jarvis, not just one thread. | Steve's choice, Dec 20 2026 |
 | Third-party skills | `install.sh` installs hallmark (Nutlope/hallmark), rea-video (JuneYaooo/rea-video), motionsites-web-builder (Motionsites-AI/claude-skill) and the 13 Instagram `ig-*` skills (Jakeschincariol/instagram-agent-skill) straight from their repos, skipping any already installed. | Synced from Steve's Mac, Dec 20 2026 |
 | `skills/` | Steve's own skills, copied into `~/.claude/skills`. | Built in Steve's threads |
+| `seo-keyword-research` + `seo-blog-post` | Keyword research and content calendar from the MIT repo Bomx/seo-keyword-research (free Google data by default, wrapper in `skills/seo-keyword-research/SKILL.md`), and a blog-post skill that reads the top 10, finds unanswered questions and adds the business's own facts before writing. The paid Distribb plugin and its link exchange are left out on purpose. | Instagram reel "Never use Claude to write blog posts without this one step", Dec 22 2026 |
 
 ## Install by hand
 
