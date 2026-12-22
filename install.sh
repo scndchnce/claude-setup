@@ -109,6 +109,19 @@ if [ -d "$RF/skills" ]; then
     claude mcp add -s user reelfactory -e REELFACTORY_SKIP_UPDATE=1 -- node "$RF/mcp/server.mjs" >/dev/null 2>&1 && echo "claude-setup: added ReelFactory MCP server"
   fi
 fi
+# geo-seo-claude (zubair-trabzada/geo-seo-claude, MIT): AI-search (GEO) audit skills + 5 agents. Pinned; runs the author's own
+# installer from the pinned clone, non-interactive. The self-update skill is removed. Rules: claude-md/geo-seo.md
+GEO_PIN=989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c
+if [ ! -f "$HOME/.claude/skills/geo/.pin-$GEO_PIN" ] && command -v python3 >/dev/null 2>&1; then
+  g="$TMP3/geo-seo"
+  if { git init -q "$g" && git -C "$g" fetch -q --depth 1 https://github.com/zubair-trabzada/geo-seo-claude "$GEO_PIN" && git -C "$g" checkout -q FETCH_HEAD; } 2>/dev/null \
+     && bash "$g/install.sh" </dev/null >/dev/null 2>&1; then
+    rm -rf "$HOME/.claude/skills/geo-update"
+    touch "$HOME/.claude/skills/geo/.pin-$GEO_PIN"
+    echo "claude-setup: installed geo-seo-claude at ${GEO_PIN:0:7}"
+  else echo "claude-setup: could not install geo-seo-claude"; fi
+fi
+rm -rf "$HOME/.claude/skills/geo-update"
 rm -rf "$TMP3"
 
 # Steve's own skills kept in this repo (skills/<name>/SKILL.md).
