@@ -26,6 +26,17 @@ done
 if [ ! -f "$SK/seo-keyword-research/PROMPT.md" ]; then
   git clone -q --depth 1 https://github.com/Bomx/seo-keyword-research "$TMP3/seo-kw" 2>/dev/null && rm -rf "$TMP3/seo-kw/.git" && mkdir -p "$SK/seo-keyword-research" && cp -R "$TMP3/seo-kw/." "$SK/seo-keyword-research/" && echo "claude-setup: installed skill seo-keyword-research from Bomx/seo-keyword-research" || echo "claude-setup: could not fetch Bomx/seo-keyword-research"
 fi
+# Illyism/seo-skills (MIT): 12 reviewed skills, pinned to the commit Steve approved (Dec 22 2026).
+# Left out on purpose: skills built around the author's paid services (LinkDR, AI SEO Tracker, Scribiz) and SaaS-only ones.
+# House rules that override these skills: claude-md/seo-skills.md
+SEO_PIN=2a9cbc690e88c286841500484602b854fc593de1
+SEO_LIST="seo/seo-autopilot seo/on-page seo/internal-linking seo/seo-title-optimization seo/blog-refresher seo/proof-kb seo/domain-migration seo/seo-roast seo/blitz-seo marketing/customer-journey content/unslop-seo copywriting/understand-customers"
+need=0; for p in $SEO_LIST; do [ -f "$SK/${p##*/}/SKILL.md" ] || need=1; done
+if [ "$need" = 1 ]; then
+  if git init -q "$TMP3/seo-skills" && git -C "$TMP3/seo-skills" fetch -q --depth 1 https://github.com/Illyism/seo-skills "$SEO_PIN" 2>/dev/null && git -C "$TMP3/seo-skills" checkout -q FETCH_HEAD 2>/dev/null; then
+    for p in $SEO_LIST; do [ -f "$SK/${p##*/}/SKILL.md" ] || { cp -R "$TMP3/seo-skills/$p" "$SK/${p##*/}" && echo "claude-setup: installed skill ${p##*/} from Illyism/seo-skills"; }; done
+  else echo "claude-setup: could not fetch Illyism/seo-skills"; fi
+fi
 rm -rf "$TMP3"
 
 # Steve's own skills kept in this repo (skills/<name>/SKILL.md).

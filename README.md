@@ -14,6 +14,7 @@ Every new cloud session installs them via the environment's setup script (`insta
 | Third-party skills | `install.sh` installs hallmark (Nutlope/hallmark), rea-video (JuneYaooo/rea-video), motionsites-web-builder (Motionsites-AI/claude-skill) and the 13 Instagram `ig-*` skills (Jakeschincariol/instagram-agent-skill) straight from their repos, skipping any already installed. | Synced from Steve's Mac, Dec 20 2026 |
 | `skills/` | Steve's own skills, copied into `~/.claude/skills`. | Built in Steve's threads |
 | `seo-keyword-research` + `seo-blog-post` | Keyword research and content calendar from the MIT repo Bomx/seo-keyword-research (free Google data by default, wrapper in `skills/seo-keyword-research/SKILL.md`), and a blog-post skill that reads the top 10, finds unanswered questions and adds the business's own facts before writing. The paid Distribb plugin and its link exchange are left out on purpose. | Instagram reel "Never use Claude to write blog posts without this one step", Dec 22 2026 |
+| SEO skills pack (12 from Illyism/seo-skills, MIT) | seo-autopilot (daily SEO routine kept in `seo/`), on-page, internal-linking, seo-title-optimization, blog-refresher, proof-kb, domain-migration, seo-roast, blitz-seo, customer-journey, unslop-seo, understand-customers. Pinned to a reviewed commit; skills built around the author's paid services are left out. House rules in `claude-md/seo-skills.md`. | Instagram reel about a free daily SEO prompt for Claude Code, Dec 22 2026 |
 
 ## Install by hand
 
