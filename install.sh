@@ -85,6 +85,29 @@ if ! command -v agent-reach >/dev/null 2>&1; then
     echo "claude-setup: installed Agent Reach v1.6.3 (no-login mode)"
   else echo "claude-setup: could not install Agent Reach"; fi
 fi
+# seo-local from AgriciDaniel/claude-seo (MIT), pinned to v3.0.0 (reviewed). Only this one skill, not the
+# whole 37-skill pack. Fetched from the author at the pinned commit; its 4 reference files go inside the skill.
+SEO_LOCAL_REF=e878b34556f4938158c740868e9eb93a08ccff88
+SEO_LOCAL_DIR="$HOME/.claude/skills/seo-local"
+if [ ! -f "$SEO_LOCAL_DIR/.pinned-$SEO_LOCAL_REF" ]; then
+  base="https://raw.githubusercontent.com/AgriciDaniel/claude-seo/$SEO_LOCAL_REF"
+  tmp=$(mktemp -d)
+  ok=1
+  mkdir -p "$tmp/references"
+  for f in SKILL.md LICENSE.txt; do curl -fsSL "$base/skills/seo-local/$f" -o "$tmp/$f" || ok=0; done
+  for f in local-schema-multilocation local-schema-types local-search-behavior local-seo-signals; do
+    curl -fsSL "$base/skills/seo/references/$f.md" -o "$tmp/references/$f.md" || ok=0
+  done
+  if [ "$ok" = 1 ]; then
+    sed -i.bak 's|${CLAUDE_PLUGIN_ROOT}/skills/seo/references/|references/|g' "$tmp/SKILL.md" && rm -f "$tmp/SKILL.md.bak"
+    rm -rf "$SEO_LOCAL_DIR" && mkdir -p "$SEO_LOCAL_DIR" && cp -R "$tmp/." "$SEO_LOCAL_DIR/"
+    touch "$SEO_LOCAL_DIR/.pinned-$SEO_LOCAL_REF"
+  else
+    echo "seo-local: download failed, skipped" >&2
+  fi
+  rm -rf "$tmp"
+fi
+
 # Graphify (Graphify-Labs/graphify, Apache-2.0): code knowledge graph so Claude looks things up instead of
 # reading file after file. Pinned to 0.9.132 (reviewed Dec 23 2026; PyPI name "graphifyy" is the official one).
 # Global: CLI + /graphify skill only, no hooks. Hooks go per project with `graphify claude install`.
