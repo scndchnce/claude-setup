@@ -85,6 +85,20 @@ if ! command -v agent-reach >/dev/null 2>&1; then
     echo "claude-setup: installed Agent Reach v1.6.3 (no-login mode)"
   else echo "claude-setup: could not install Agent Reach"; fi
 fi
+# Graphify (Graphify-Labs/graphify, Apache-2.0): code knowledge graph so Claude looks things up instead of
+# reading file after file. Pinned to 0.9.132 (reviewed Dec 23 2026; PyPI name "graphifyy" is the official one).
+# Global: CLI + /graphify skill only, no hooks. Hooks go per project with `graphify claude install`.
+# Rules: claude-md/graphify.md
+GRAPHIFY_VER=0.9.132
+if ! graphify --version 2>/dev/null | grep -q "$GRAPHIFY_VER"; then
+  if ! command -v uv >/dev/null 2>&1; then
+    { pip install -q uv 2>/dev/null || pip3 install -q --user uv 2>/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh >/dev/null 2>&1; } || true
+  fi
+  if command -v uv >/dev/null 2>&1 && uv tool install -q --force "graphifyy==$GRAPHIFY_VER" >/dev/null 2>&1; then
+    echo "claude-setup: installed Graphify $GRAPHIFY_VER"
+  else echo "claude-setup: could not install Graphify"; fi
+fi
+command -v graphify >/dev/null 2>&1 && graphify install >/dev/null 2>&1
 # TradingAgents (TauricResearch/TradingAgents, Apache-2.0): stock research app, never places trades. Pinned to 1.0.3 (reviewed).
 # Sign-ins (ChatGPT plan, Tauric key) are Steve's to do, on his Mac. Rules: claude-md/tradingagents.md
 if command -v npm >/dev/null 2>&1 && ! command -v tradingagents >/dev/null 2>&1; then
