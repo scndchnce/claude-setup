@@ -22,6 +22,7 @@ Every new cloud session installs them via the environment's setup script (`insta
 | Transitions.dev | Jakubantalik/transitions.dev, pinned: 4 skills with 54 plain-CSS UI transitions. Fetched from the author by `install.sh` (its license bans republishing the collection). Free tier only. Rules in `claude-md/transitions-dev.md`. | YouTube Short: 10 UI libraries to kill AI slop, Dec 22 2026 |
 | geo-seo-claude | zubair-trabzada/geo-seo-claude (MIT), pinned: AI-search (GEO) audit skills and 5 agents. `install.sh` runs the author's installer from the pinned clone, non-interactively, and removes the self-update skill. Rules in `claude-md/geo-seo.md`. | YouTube Short about geo-seo-claude, Dec 22 2026 |
 | seo-local | AgriciDaniel/claude-seo (MIT), v3.0.0, one skill only | Local SEO audit: Google profile, citations, reviews, NAP consistency |
+| Paperclip (trial) | paperclipai/paperclip (MIT), 2026.1221.0, Mac only | Company of AI agents: goals, tasks, budgets, approvals, dashboard |
 | Graphify | Graphify-Labs/graphify (Apache-2.0), pinned 0.9.132: maps a project's code into a knowledge graph so Claude looks things up instead of reading file after file. `install.sh` installs the CLI and the `/graphify` skill (no global hooks); the hook is added per project. Rules in `claude-md/graphify.md`. | YouTube Short about Graphify, Dec 23 2026 |
 
 ## Install by hand

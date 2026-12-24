@@ -1,5 +1,7 @@
 ## Orca (Steve's rule, Dec 23 2026: trial)
 
+**On hold (Dec 24 2026)** while Paperclip is trialled; may not be needed if Paperclip handles coding jobs too.
+
 Orca (stablyai/orca, MIT, pinned v1.3.24) is a Mac desktop app that runs Claude Code and Codex agents side by side, each in its own git worktree, with a lead agent that splits a job and brings the results back for review. It is on trial as the "workshop" for coding jobs; Steve's agent hub and Jarvis stay the "brain" (ideas, memory, business workflows, approvals).
 
 - **Mac only.** It's a desktop app; cloud threads can't run it. Agents stop when the Mac sleeps. No paid remote server or cloud VM without Steve's yes.
