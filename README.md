@@ -31,3 +31,6 @@ Every new cloud session installs them via the environment's setup script (`insta
 ```bash
 git clone https://github.com/scndchnce/claude-setup && ./claude-setup/install.sh
 ```
+
+## Permissions
+`settings/permissions.json` is Steve's standing allow list. `install.sh` merges it into `~/.claude/settings.json`: routine reads, builds, local commits and downloads run without prompts; deletes, pushes, deploys, installs and settings changes still ask; secret files are never read. On the Mac it also makes Auto the default mode (cloud threads ignore that setting, so pick Auto when starting one).

@@ -1,0 +1,45 @@
+{
+  "_about": "Steve's standing allow list (Dec 24 2026). Routine work runs without prompts; deletes, pushes, deploys, installs and settings changes still ask; secret files are never read. install.sh merges this into ~/.claude/settings.json and keeps anything already there.",
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Read(~/Sites/**)", "Read(~/Documents/**)", "Read(~/Downloads/**)", "Read(~/Desktop/**)",
+      "Read(~/claude-setup/**)", "Read(~/.claude/**)", "Read(//tmp/**)", "Read(//private/tmp/**)",
+      "Edit(~/Sites/**)", "Edit(~/Documents/**)", "Edit(~/Downloads/**)", "Edit(~/claude-setup/**)",
+      "Edit(//tmp/**)", "Edit(//private/tmp/**)",
+      "Bash(ls *)", "Bash(cat *)", "Bash(head *)", "Bash(tail *)", "Bash(wc *)", "Bash(grep *)", "Bash(rg *)",
+      "Bash(find *)", "Bash(file *)", "Bash(stat *)", "Bash(du *)", "Bash(df *)", "Bash(which *)", "Bash(echo *)",
+      "Bash(printf *)", "Bash(pwd)", "Bash(cd *)", "Bash(sed *)", "Bash(awk *)", "Bash(jq *)", "Bash(sort *)",
+      "Bash(uniq *)", "Bash(cut *)", "Bash(tr *)", "Bash(diff *)", "Bash(date *)", "Bash(ps *)", "Bash(lsof *)",
+      "Bash(uname *)", "Bash(sw_vers *)", "Bash(mkdir *)", "Bash(cp *)", "Bash(mv *)", "Bash(touch *)",
+      "Bash(tar *)", "Bash(unzip *)", "Bash(sleep *)", "Bash(true)", "Bash(test *)", "Bash(export PATH=*)",
+      "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(git show *)", "Bash(git add *)",
+      "Bash(git commit *)", "Bash(git -c user.name=* commit *)", "Bash(git pull *)", "Bash(git fetch *)",
+      "Bash(git branch *)", "Bash(git stash *)", "Bash(git clone *)", "Bash(git rev-parse *)", "Bash(git remote -v)",
+      "Bash(git -C * status *)", "Bash(git -C * log *)", "Bash(git -C * diff *)", "Bash(git -C * pull *)",
+      "Bash(node *)", "Bash(npm run *)", "Bash(npm ci *)", "Bash(npm install)", "Bash(npm view *)", "Bash(npm ls *)",
+      "Bash(npx vite *)", "Bash(npx hyperframes *)", "Bash(python3 *)", "Bash(uv run *)",
+      "Bash(curl *)", "Bash(yt-dlp *)", "Bash(ffmpeg *)", "Bash(ffprobe *)", "Bash(graphify *)",
+      "Bash(agent-browser *)", "Bash(gh search *)", "Bash(gh repo view *)", "Bash(gh api *)",
+      "WebFetch", "WebSearch"
+    ],
+    "ask": [
+      "Bash(rm *)", "Bash(rmdir *)", "Bash(git push *)", "Bash(git reset *)", "Bash(git clean *)",
+      "Bash(git checkout -- *)", "Bash(git restore *)", "Bash(sudo *)", "Bash(wrangler *)", "Bash(npx wrangler *)",
+      "Bash(vercel *)", "Bash(netlify *)", "Bash(brew install *)", "Bash(npm install -g *)", "Bash(npm i -g *)",
+      "Bash(pip install *)", "Bash(pip3 install *)", "Bash(gh pr merge *)", "Bash(gh api -X *)",
+      "Edit(~/.claude/settings.json)", "Edit(~/.claude/settings.local.json)"
+    ],
+    "deny": [
+      "Read(~/.claude.json)", "Read(~/.ssh/**)", "Read(~/.aws/**)", "Read(**/.env)", "Read(**/.env.local)",
+      "Read(**/.env.production)"
+    ]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "The user owns this computer. Projects under ~/Sites, ~/Documents and ~/claude-setup are the user's own; building, testing, restarting their local apps, local git commits, downloads into ~/Downloads or /tmp, and calls to their own apps on localhost (127.0.0.1) are routine work they expect without being asked.",
+      "The user's standing rules: deleting files, pushing or deploying, installing new software, spending money, messaging or posting to people, and changing Claude's settings need the user's yes first."
+    ]
+  }
+}

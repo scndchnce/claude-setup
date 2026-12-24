@@ -174,3 +174,8 @@ if ls "$DIR"/claude-md/*.md >/dev/null 2>&1; then
   { echo "<!-- claude-setup:start -->"; cat "$DIR"/claude-md/*.md; echo "<!-- claude-setup:end -->"; } >> "$T"
   echo "claude-setup: updated $T"
 fi
+
+# Steve's standing allow list (settings/permissions.json): merged into ~/.claude/settings.json, keeping what is there.
+if [ -f "$DIR/settings/permissions.json" ] && command -v python3 >/dev/null 2>&1; then
+  python3 "$DIR/settings/merge.py" "$DIR/settings/permissions.json" "$HOME/.claude/settings.json" || echo "claude-setup: could not merge permissions"
+fi

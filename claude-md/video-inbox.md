@@ -12,6 +12,7 @@ Steve sends YouTube Shorts, Instagram Reels and other videos to his "video to sk
 4. Log it in the Notion Videos database.
 
 **Branching:** when Steve says "branch it" (or wants to go deep on one idea), start a new Claude Code session yourself with `create_session` from the claude-code-remote tools. Steve doesn't open threads or paste context.
+- Start it with `permission_mode: "auto"` so it doesn't wait on Steve for routine steps (works while this thread is in Auto).
 - Title it after the idea, e.g. "Jarvis: Urable + GHL". Tag it `branch`.
 - Write a complete brief: what the video showed, what was decided, the repo and review findings, which projects, files and paths it touches, what's already done (commits), open items in order, and the rules that apply (Steve's notes, approval table, no keys in chat). Plus how to reach the Mac if needed (list_computer_folders, then request_computer_folder; Steve taps Allow).
 - The branch logs finished work in the Notion Work Log.
