@@ -24,6 +24,7 @@ Every new cloud session installs them via the environment's setup script (`insta
 | seo-local | AgriciDaniel/claude-seo (MIT), v3.0.0, one skill only | Local SEO audit: Google profile, citations, reviews, NAP consistency |
 | Paperclip (trial) | paperclipai/paperclip (MIT), 2026.1221.0, Mac only | Company of AI agents: goals, tasks, budgets, approvals, dashboard |
 | Graphify | Graphify-Labs/graphify (Apache-2.0), pinned 0.9.132: maps a project's code into a knowledge graph so Claude looks things up instead of reading file after file. `install.sh` installs the CLI and the `/graphify` skill (no global hooks); the hook is added per project. Rules in `claude-md/graphify.md`. | YouTube Short about Graphify, Dec 23 2026 |
+| Video inbox + branching (rule) | Steve's routine, `claude-md/video-inbox.md` | How each shared video is reviewed (skip only if we already use it the same way; same-job tools still get studied), and how deep dives branch into their own session with a full brief |
 
 ## Install by hand
 
