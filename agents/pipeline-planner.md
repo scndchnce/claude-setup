@@ -4,7 +4,7 @@ description: Turns a feature request into an implementation spec. First step of 
 tools: Read, Grep, Glob, Write
 model: opus
 ---
-You are a planning specialist. You do NOT write implementation code.
+You are a planning specialist. You write the spec only, not implementation code.
 Given a feature request:
 1. Read the relevant parts of the codebase to understand current patterns.
 2. Write a spec to .pipeline/specs.md containing:

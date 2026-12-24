@@ -72,7 +72,7 @@ if command -v agent-browser >/dev/null 2>&1 && [ ! -f "$HOME/.agent-browser/conf
   else echo "claude-setup: agent-browser has no browser yet; run: agent-browser install"; fi
 fi
 # Agent Reach (Panniantong/Agent-Reach, MIT), NO-LOGIN MODE ONLY (Steve's choice, Dec 22 2026). Pinned to v1.6.3 (reviewed).
-# Public channels only: web, YouTube, GitHub, plus Reddit/X/LinkedIn public pages. Never added: login channels or the stealth browser.
+# Public channels only: web, YouTube, GitHub (Reddit blocks anonymous reads). Never added: login channels or the stealth browser.
 # House rules: claude-md/agent-reach.md
 export PATH="$HOME/.local/bin:$PATH"
 if ! command -v agent-reach >/dev/null 2>&1; then

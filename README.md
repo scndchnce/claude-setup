@@ -1,7 +1,7 @@
 # claude-setup
 
-My Claude Code agents and slash commands that aren't published anywhere else.
-Every new cloud session installs them via the environment's setup script (`install.sh`).
+Steve's Claude Code agents, commands, skills, third-party installs and standing rules (`claude-md/`).
+Every new cloud session installs them via the environment's setup script (`install.sh`); the Mac runs the same script.
 
 ## What's here
 
@@ -21,8 +21,8 @@ Every new cloud session installs them via the environment's setup script (`insta
 | ReelFactory | saitec/reelfactory (MIT), pinned: a local app that turns one line into an animated 9:16 reel rendered from code (143 styles, music, SFX, captions, voice), plus 6 skills and an MCP server. `install.sh` clones it to `~/Sites/reelfactory`, runs `npm install`, copies the skills and registers the MCP server. Drafts only, never posts. Rules in `claude-md/reelfactory.md`. | Instagram reel about ReelFactory, Dec 22 2026 |
 | Transitions.dev | Jakubantalik/transitions.dev, pinned: 4 skills with 54 plain-CSS UI transitions. Fetched from the author by `install.sh` (its license bans republishing the collection). Free tier only. Rules in `claude-md/transitions-dev.md`. | YouTube Short: 10 UI libraries to kill AI slop, Dec 22 2026 |
 | geo-seo-claude | zubair-trabzada/geo-seo-claude (MIT), pinned: AI-search (GEO) audit skills and 5 agents. `install.sh` runs the author's installer from the pinned clone, non-interactively, and removes the self-update skill. Rules in `claude-md/geo-seo.md`. | YouTube Short about geo-seo-claude, Dec 22 2026 |
-| seo-local | AgriciDaniel/claude-seo (MIT), v3.0.0, one skill only | Local SEO audit: Google profile, citations, reviews, NAP consistency |
-| Paperclip (trial) | paperclipai/paperclip (MIT), 2026.1221.0, Mac only | Company of AI agents: goals, tasks, budgets, approvals, dashboard |
+| seo-local | Local SEO audit: Google profile, citations, reviews, NAP consistency. Rules in `claude-md/seo-local.md`. | AgriciDaniel/claude-seo (MIT), v3.0.0, one skill only |
+| Paperclip (trial) | Company of AI agents: goals, tasks, budgets, approvals, dashboard. Mac only. Rules in `claude-md/paperclip.md`. | paperclipai/paperclip (MIT), 2026.1221.0 |
 | Graphify | Graphify-Labs/graphify (Apache-2.0), pinned 0.9.132: maps a project's code into a knowledge graph so Claude looks things up instead of reading file after file. `install.sh` installs the CLI and the `/graphify` skill (no global hooks); the hook is added per project. Rules in `claude-md/graphify.md`. | YouTube Short about Graphify, Dec 23 2026 |
 | Video inbox + branching (rule) | Steve's routine, `claude-md/video-inbox.md` | How each shared video is reviewed (skip only if we already use it the same way; same-job tools still get studied), and how deep dives branch into their own session with a full brief |
 
