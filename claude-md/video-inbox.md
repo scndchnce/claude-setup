@@ -4,6 +4,8 @@ Steve sends YouTube Shorts, Instagram Reels and other videos to his "video to sk
 
 **For each video:**
 1. Watch it (the `watch` skill / Gemini), find the real tool or repo, and review it: license, cost, risks, telemetry, upsells, typosquats.
+   - YouTube: the watch skill (Gemini). Instagram reels: download on the Mac with yt-dlp and read frame grids.
+   - Instagram photo posts and anything that needs Steve's sign-in: cloud threads can't open them (Chrome tools only exist in local sessions). Ask Steve to paste the link into his local Code session "Chrome on Mac" (environment set to his Mac, `/chrome` turned on), and give him the exact line to paste, e.g. "Open <link> in a new tab, read only: report the account, caption and the text on every slide, then close the tab." A screenshot from Steve works too. Never sign in anywhere yourself.
 2. Check what we already have: installed skills and tools, `claude-setup`, and the Notion Videos database and Work Log.
 3. Decide, then tell Steve in plain words and end with one question:
    - **Skip:** only when we already installed this exact tool AND already use it the way the creator shows. Say where and how we use it.
