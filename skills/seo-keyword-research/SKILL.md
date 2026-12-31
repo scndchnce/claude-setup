@@ -25,3 +25,30 @@ Follow `PROMPT.md` in this folder step by step (data, intent, scoring, clusters,
 - **Local businesses:** add the town names served to seed keywords (e.g. "[service] [town] [state]"),
   and weigh "near me" and town searches as BUY intent.
 - Hand the chosen topics to the `seo-blog-post` skill to write each one.
+
+## Question filter (when Search Console is connected)
+
+Finds the long questions Google already shows the site for but few people click. Fixing a page that
+already ranks is usually quicker than writing a new one, so check this before planning new posts.
+
+1. Search Console > Performance > Search results. Set the date to the last 16 months.
+2. Add filter > Query > Custom (regex) > Matches regex, and paste one line:
+   - Local business (5 words or more): `^(\S+\s+){4,}\S+$`
+   - Large site (8 words or more): `^(\S+\s+){7,}\S+$`
+3. Sort by impressions. Pick real customer questions with a click rate under about 1%. A local site
+   won't have thousands of impressions, so compare against the site's own other queries. Skip any
+   with only a handful of impressions: one click either way changes the rate.
+4. For each one, open the Pages tab to see which page Google shows. Start with average positions 8 to 15.
+5. If that page fits the question, propose adding the question as a heading in the searcher's words and
+   answering it in the first two sentences below. If no page fits, hand it to `seo-blog-post`.
+   Answers use the project's approved facts only. The change goes to review, never straight to the live site.
+
+Through the API, add this to the "Query + Page combined" request in `google-search-console/SKILL.md`
+and set `startDate` 16 months back (backslashes are doubled because it is JSON):
+
+```json
+"dimensionFilterGroups": [{"filters": [{"dimension": "query", "operator": "includingRegex", "expression": "^(\\S+\\s+){4,}\\S+$"}]}]
+```
+
+Google leaves out rare searches for privacy, so the list is a sample and totals won't add up. If Search
+Console isn't connected, say so and skip this step; don't guess at queries.

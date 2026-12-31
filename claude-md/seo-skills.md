@@ -9,3 +9,4 @@ These installed skills come from a third party: seo-autopilot, on-page, internal
 - **Drafts only** for outreach, directory listings and social posts. Nothing is sent, submitted or posted.
 - Facts come from the project's own config and approved claims. Never invent prices, warranties, reviews or stats.
 - For a local service business, skip the SaaS-only parts (seat pricing, free-tool builds, /vs/ pages) unless they truly fit.
+- **Question filter:** when Search Console is connected, seo-autopilot, blog-refresher and on-page also run the "Question filter" in the `seo-keyword-research` skill. It finds long questions the site is shown for but rarely clicked on.
